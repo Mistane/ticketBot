@@ -1,0 +1,17 @@
+# Dependencies
+/node_modules
+
+# Environment variables
+.env
+config.json
+
+# Build output
+/Output
+
+# Bundled executables
+ticketBot*
+node.exe
+
+# Temporary/testing files
+start.bat
+test.js
