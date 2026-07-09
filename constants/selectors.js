@@ -13,7 +13,15 @@ const selectors = {
   ticketCardSelector: "[id^='ticket-card']",
   ticketNameSelector: "[id^='text-ticket-name']",
   ticketPriceSelector: "[id^='text-ticket-price']",
-  textBtnBooknow: "#btn-book-now-button",
+  btnBooknowSelector: "#btn-book-now-button",
+  textBtnBooknow: "Book now",
+
+  //ticket state
+  increaseBtnSelector: "#icon-plus", //available
+  checkAvailableSelector: "[id^='text-ticket'][id$='quantity']",
+  // checkUnavailableSelector: "[id^='text-ticket'][id$='unavailable']",
+  // checkSaleEndedSelector: "[id^='text-ticket'][id$='quantity']",
+  // checkSoldOutSelector: "[id^='text-ticket'][id$='sold-out']",
 };
 
 module.exports = selectors;

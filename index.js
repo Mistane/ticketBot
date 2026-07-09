@@ -4,7 +4,9 @@ const config = require("./config.example.json");
 //   "url": "https://www.ticketmelon.com/rbscracing/vippackage"
 // const link = "https://www.ticketmelon.com/";
 // const link = "https://www.ticketmelon.com/vinpalace/dat-nuoc-thien-hung-ca";
-const link = config.url;
+// const link = config.url;
+// const link = "https://www.ticketmelon.com/vinpalace/dat-nuoc-thien-hung-ca";
+const link = "https://www.ticketmelon.com/tenthsound/tencore0110";
 const {
   loginButtonSelector,
   usernameInputFieldSelector,
