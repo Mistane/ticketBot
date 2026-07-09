@@ -16,12 +16,27 @@ else tabindex: 0
         #text-ticketname ------- ------------------ action => go to main ticket page
 
 
-Form View
+question component
 #question-title
+#option-text-N
 => maybe ill fetch for all the question
 
 At the main event page we can either go straight into buying the ticket (buy ticket button)
 Or select seat first then buy the ticket (select zone button)
+
+select zone component
+img[role='presentation']
+
+select seat component
+#seat-map-container
+#seat--
+
+
+
+
+
+
+
 
 
 

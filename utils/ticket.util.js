@@ -26,15 +26,17 @@ async function containsQuantitySelection(element) {
   return true;
 }
 
-async function returnState(element) {
+async function returnState(ticketCard) {
+  const elements = await ticketCard.locator(ticketStateSelector);
+  const count = await elements.count();
+  //Ticket card structure is name ---- price ---- button
+  //So if we want to query the exact button we need to get the last child since all elements start with ticketStateSelector
+  const id = await elements.nth(count - 1).getAttribute("id");
   for (const [key, value] of Object.entries(ticketStates)) {
-    const button = await element.locator(ticketStateSelector + `[id$=${key}]`);
-    if (await button.isVisible()) {
-      return value;
-    }
+    if (id.endsWith(key)) return value;
     // console.log(`${key}: ${value}`);
   }
-  if (await containsBookNowBtn(element)) return "BOOK_NOW";
+  if (await containsBookNowBtn(ticketCard)) return "BOOK_NOW";
   return "UNAVAILABLE";
   // if (await containsBookNowBtn(element)) return "book now";
   // else if (await containsQuantitySelection(element)) return "available";

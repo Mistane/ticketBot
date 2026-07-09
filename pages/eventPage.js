@@ -59,7 +59,7 @@ async function eventTicket(page) {
     //if booknow click book now => to new page, redo process
     //if available increase quantity based on config.json (ticketCount)
 
-    let state = "BOOK_NOW";
+    let state = "BOOK_NOW"; //placeholder
     if (state == "BOOK_NOW") {
       const [newPage] = await Promise.all([
         page.context().waitForEvent("page"),
