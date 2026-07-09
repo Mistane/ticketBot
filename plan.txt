@@ -20,6 +20,11 @@ Form View
 #question-title
 => maybe ill fetch for all the question
 
+At the main event page we can either go straight into buying the ticket (buy ticket button)
+Or select seat first then buy the ticket (select zone button)
+
+
+
 
 
 

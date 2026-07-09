@@ -1,4 +1,4 @@
-const states = {
+const ticketStates = {
   "book-now": "BOOK_NOW",
   "sold-out": "SOLD_OUT",
   "on-sale": "ON_SALE",
@@ -6,4 +6,4 @@ const states = {
   //....
 };
 
-module.exports = states;
+module.exports = ticketStates;

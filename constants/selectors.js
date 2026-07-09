@@ -19,9 +19,13 @@ const selectors = {
   //ticket state
   increaseBtnSelector: "#icon-plus", //available
   checkAvailableSelector: "[id^='text-ticket'][id$='quantity']",
+  ticketStateSelector: "[id^='text-ticket']",
   // checkUnavailableSelector: "[id^='text-ticket'][id$='unavailable']",
   // checkSaleEndedSelector: "[id^='text-ticket'][id$='quantity']",
   // checkSoldOutSelector: "[id^='text-ticket'][id$='sold-out']",
+
+  selectZoneBtnSelector: "#btn-btn-select-seat",
+  buyTicketBtnSelector: "#btn-btn-buy-ticket",
 };
 
 module.exports = selectors;

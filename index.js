@@ -17,6 +17,7 @@ const {
 } = require("./constants/selectors");
 const {pressGetTicket, eventTicket} = require("./pages/eventPage");
 const {login} = require("./pages/loginPage");
+const {checkSelectSeatBtn} = require("./utils/seat.util");
 
 //user info
 const email = process.env.USER_EMAIL;
@@ -36,6 +37,8 @@ const {chromium} = require("playwright");
 
   await pressGetTicket(page);
   await eventTicket(page);
+  if (await checkSelectSeatBtn(page)) console.log("OK NAY PHAI MUA GHE");
+  else console.log("OK DI THANG VO MUA VE LUON EM OI");
 
   return;
   await page.locator(checkboxSelector).click();

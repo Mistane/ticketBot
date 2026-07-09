@@ -2,9 +2,10 @@ const {
   btnBooknowSelector,
   increaseBtnSelector,
   checkAvailableSelector,
+  ticketStateSelector,
 } = require("../constants/selectors");
 
-const states = require("../constants/ticketState");
+const ticketStates = require("../constants/ticketState");
 
 async function containsBookNowBtn(element) {
   // console.log("ok vo anh 1");
@@ -26,9 +27,18 @@ async function containsQuantitySelection(element) {
 }
 
 async function returnState(element) {
-  if (await containsBookNowBtn(element)) return "book now";
-  else if (await containsQuantitySelection(element)) return "available";
-  return "unavailable";
+  for (const [key, value] of Object.entries(ticketStates)) {
+    const button = await element.locator(ticketStateSelector + `[id$=${key}]`);
+    if (await button.isVisible()) {
+      return value;
+    }
+    // console.log(`${key}: ${value}`);
+  }
+  if (await containsBookNowBtn(element)) return "BOOK_NOW";
+  return "UNAVAILABLE";
+  // if (await containsBookNowBtn(element)) return "book now";
+  // else if (await containsQuantitySelection(element)) return "available";
+  // return "unavailable";
 }
 module.exports = {
   returnState,

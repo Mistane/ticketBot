@@ -6,6 +6,7 @@ const {
   ticketNameSelector,
 } = require("../constants/selectors");
 const {returnState, clickBooknowBtn} = require("../utils/ticket.util");
+const {checkSelectSeatBtn} = require("../utils/seat.util");
 
 async function pressGetTicket(page) {
   console.log("hello");
@@ -71,6 +72,8 @@ async function eventTicket(page) {
 
       await pressGetTicket(newPage);
       await eventTicket(newPage);
+      if (await checkSelectSeatBtn(page)) console.log("OK NAY PHAI MUA GHE");
+      else console.log("OK DI THANG VO MUA VE LUON EM OI");
     }
   }
 }
