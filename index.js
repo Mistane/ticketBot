@@ -1,45 +1,41 @@
 require("dotenv").config();
+const config = require("./config.example.json");
 
+//   "url": "https://www.ticketmelon.com/rbscracing/vippackage"
 // const link = "https://www.ticketmelon.com/";
 // const link = "https://www.ticketmelon.com/vinpalace/dat-nuoc-thien-hung-ca";
-const link = "https://www.ticketmelon.com/bbe/ttwwk2026bkk";
-const loginButtonSelector = "#menu-login";
-const usernameInputFieldSelector = "#input-input-username";
-const passwordInputFieldSelector = "#input-input-password";
-const getTicketButtonSelector = "#btn-event-detail-get-ticket-btn";
-const getTicketButtonText = "Get Tickets";
-const checkboxSelector = "#checkbox-event-agree-share-info";
+const link = config.url;
+const {
+  loginButtonSelector,
+  usernameInputFieldSelector,
+  passwordInputFieldSelector,
+  getTicketButtonSelector,
+  getTicketButtonText,
+  checkboxSelector,
+} = require("./constants/selectors");
+const {pressGetTicket, eventTicket} = require("./pages/eventPage");
+const {login} = require("./pages/loginPage");
 
 //user info
 const email = process.env.USER_EMAIL;
 const password = process.env.USER_PASSWORD;
-const rememberCheckboxSelector = "#checkbox-input-is-remember";
-const loginBtnSelector = "#btn-submit-login";
 
 const {chromium} = require("playwright");
 (async () => {
   const browser = await chromium.launch({headless: false, channel: "chrome"});
   const page = await browser.newPage();
   await page.goto(link);
-  //   await page.waitForTimeout(5000);
-  //   await page.close();
 
-  //login function, do for later since i dont want to overengineer
-  await page.locator(loginButtonSelector).click();
-  await page.locator(usernameInputFieldSelector).fill(email);
-  await page.locator(passwordInputFieldSelector).fill(password);
-  await page.locator(rememberCheckboxSelector).click();
-  await page.locator(loginBtnSelector).click();
+  //Login page----------------------
+  await login(page);
   //-----------------------------------------------------------
 
   //Get ticket
-  //   await page.locator(getTicketButtonSelector).click();
-  await page
-    .getByRole("button", {
-      name: getTicketButtonText,
-    })
-    .click();
 
+  await pressGetTicket(page);
+  await eventTicket(page);
+
+  return;
   await page.locator(checkboxSelector).click();
   await page
     .getByRole("button", {

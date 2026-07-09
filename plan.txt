@@ -1,0 +1,26 @@
+Buy Ticket box
+need checkbox checked and then click buy Ticket
+=> Component
+if we cant proceed => tabindex: -1, disabled attribute
+else tabindex: 0
+
+
+#section-events-tickets
+  
+  #ticket-type-calendar-header
+        input placeholder="DD MMMM YY" => Date
+        div role="combobox"
+  ?#ticket-type-header-name-N
+      #ticket-card
+        #text-ticketname ------- #text-ticket-price ------------ quantity
+        #text-ticketname ------- ------------------ action => go to main ticket page
+
+
+Form View
+#question-title
+=> maybe ill fetch for all the question
+
+
+
+
+
